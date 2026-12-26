@@ -1,0 +1,29 @@
+import type { JSX } from "react";
+import style from "./NavBar.module.css"
+import { NavLink } from "react-router-dom";
+
+export default function NavBar() : JSX.Element {
+    return(
+        <div>
+            <nav className={style.navigation}>
+                <ul className={style.list}>
+                    <li className={style.listElement}>
+                        <NavLink to="/cocktail" className={style.link}>
+                        Cocktail
+                        </NavLink>
+                    </li>
+                    <li className={style.listElement}>
+                        <NavLink to="/home" className={style.link}>
+                        Home
+                        </NavLink>
+                    </li>
+                    <li className={style.listElement}>
+                        <NavLink to="/sandwich" className={style.link}>
+                        Sandwich
+                        </NavLink>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    )
+}

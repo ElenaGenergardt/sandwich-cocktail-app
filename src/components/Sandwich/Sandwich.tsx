@@ -1,29 +1,35 @@
 import { useState, type JSX } from "react";
 import style from "./Sandwich.module.css";
 
-
 export default function Sandwich(): JSX.Element {
   const [sandwich, setSandwich] = useState<string>("");
- 
 
   function handleAddBread(): void {
-    setSandwich(`${sandwich} Bread🍞`);
+    setSandwich((prev) => `${prev} Brot 🍞`);
   }
   function handleAddCheese(): void {
-    setSandwich(`${sandwich} Cheese🧀`);
+    setSandwich((prev) => `${prev} Käse 🧀`);
   }
   function handleAddSalami(): void {
-    setSandwich(`${sandwich} Salami🍗`);
+    setSandwich((prev) => `${prev} Salami 🍗`);
   }
   function handleAddSalat(): void {
-    setSandwich(`${sandwich} Salat🥦`);
+    setSandwich((prev) => `${prev} Salat 🥦`);
   }
   function handleClear(): void {
     setSandwich("");
   }
+  function handleOrder(): void {
+    if (!sandwich) {
+      alert("Bitte wähle zuerst Zutaten aus!");
+      return;
+    }
+    alert(`Danke! Deine Bestellung:${sandwich}`);
+    setSandwich("");
+  }
 
   return (
-    <div>
+    <div className={style.container}>
       <h2>Sandwich</h2>
       <img
         className={style.image}
@@ -33,10 +39,10 @@ export default function Sandwich(): JSX.Element {
       <h3>Sandwich-Konfigurator:</h3>
       <div className={style.btnContainer}>
         <button type="button" className={style.btn} onClick={handleAddBread}>
-          Add Bread
+          Add Brot
         </button>
         <button type="button" className={style.btn} onClick={handleAddCheese}>
-          Add Cheese
+          Add Käse
         </button>
         <button type="button" className={style.btn} onClick={handleAddSalami}>
           Add Salami
@@ -45,13 +51,15 @@ export default function Sandwich(): JSX.Element {
           Add Salat
         </button>
         <button type="button" className={style.btn} onClick={handleClear}>
+          Löschen
+        </button>
+        <button type="button" className={style.btn} onClick={handleOrder}>
           Bestellen
         </button>
       </div>
       <p>
-              <strong>Dein Sandwich:</strong> {sandwich || "Noch nichts ausgewählt"}
+        <strong>Dein Sandwich:</strong> {sandwich || "Noch nichts ausgewählt"}
       </p>
-
     </div>
   );
 }

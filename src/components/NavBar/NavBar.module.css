@@ -3,11 +3,12 @@
   align-items: center;
   justify-content: center;
   background-color: rgb(19, 25, 33);
-  height: 100px;
+  min-height: 100px;
   border: solid 20px rgb(35, 47, 62);
   position: sticky;
   top: 0;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .list {
@@ -15,6 +16,7 @@
   height: 100%;
   display: flex;
   gap: 20px;
+  padding: 0;
   justify-content: center;
   align-items: baseline;
   flex-wrap: wrap;
@@ -31,9 +33,26 @@
   color: #febd68;
 }
 
-.link:global.active {
+.link:global(.active) {
   text-decoration: underline;
 }
+
+@media (max-width: 600px) {
+  .navigation {
+    border-width: 10px;
+    min-height: auto;
+    padding: 10px 0;
+  }
+
+  .list {
+    gap: 12px;
+  }
+
+  .link {
+    font-size: 22px;
+  }
+}
+
 /* .listElement {
     height: fit-content;
   } */

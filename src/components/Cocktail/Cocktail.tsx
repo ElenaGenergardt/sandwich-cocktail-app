@@ -31,12 +31,9 @@ export default function Cocktail(): JSX.Element {
   // поэтапно выводите в консоль
 
   return (
-    <>
-      <h1>Cocktail: {name}</h1>
-      <div className={style.container}>
-        <img src={image} alt="" />
-        <br />
-      </div>
+    <div className={style.container}>
+      <h2>Cocktail: {name}</h2>
+      <img className={style.image} src={image} alt={name} />
       <div className={style.btnContainer}>
         <button
           className={style.btn}
@@ -46,6 +43,6 @@ export default function Cocktail(): JSX.Element {
           Next image
         </button>
       </div>
-    </>
+    </div>
   );
 }
